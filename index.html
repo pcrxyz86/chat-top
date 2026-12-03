@@ -144,11 +144,11 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse at 20% 30%, rgba(88, 28, 135, 0.55) 0%, transparent 55%),
-        radial-gradient(ellipse at 80% 20%, rgba(30, 58, 138, 0.55) 0%, transparent 50%),
-        radial-gradient(ellipse at 65% 75%, rgba(126, 34, 206, 0.45) 0%, transparent 55%),
-        radial-gradient(ellipse at 15% 80%, rgba(14, 116, 144, 0.4) 0%, transparent 50%),
-        radial-gradient(ellipse at 50% 50%, rgba(76, 29, 149, 0.3) 0%, transparent 70%);
+        radial-gradient(ellipse at 20% 30%, rgba(8, 12, 30, 0.9) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 20%, rgba(6, 10, 26, 0.9) 0%, transparent 50%),
+        radial-gradient(ellipse at 65% 75%, rgba(10, 14, 32, 0.85) 0%, transparent 55%),
+        radial-gradient(ellipse at 15% 80%, rgba(4, 8, 22, 0.9) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(6, 10, 24, 0.8) 0%, transparent 70%);
       pointer-events: none;
       z-index: 0;
     }
@@ -621,10 +621,6 @@
             <p id="profile-username" class="text-sm font-semibold truncate" style="color: var(--text-primary);">Usuário</p>
             <p id="profile-info" class="text-[10px] truncate" style="color: var(--text-secondary);">20 anos</p>
           </div>
-          <button type="button" onclick="openEditProfile()" title="Editar perfil"
-            class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors shrink-0 cursor-pointer">
-            <i data-lucide="pencil" class="w-4 h-4"></i>
-          </button>
         </div>
       </div>
 
@@ -735,56 +731,6 @@
         <p class="text-xs text-slate-500 mt-1" style="color: var(--text-secondary);">Selecione um usuário online.</p>
       </div>
       <div id="new-dm-user-list" class="p-4 max-h-80 overflow-y-auto space-y-1.5"></div>
-    </div>
-  </div>
-
-  <!-- MODAL EDITAR PERFIL -->
-  <div id="edit-profile-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/50">
-    <div class="edit-profile-modal w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden" style="background: var(--bg-card); border-color: var(--border-color);">
-      <div class="px-6 pt-6 pb-4 border-b border-slate-200" style="border-color: var(--border-color);">
-        <div class="flex items-center justify-between">
-          <h3 class="text-lg font-bold flex items-center gap-2" style="color: var(--text-primary);">
-            <i data-lucide="user-cog" class="w-5 h-5" style="color: var(--theme-accent);"></i> Editar Perfil
-          </h3>
-          <button type="button" onclick="closeEditProfile()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
-      </div>
-      <form id="edit-profile-form" class="p-6 space-y-4">
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5" style="color: var(--text-secondary);">Nome de Usuário</label>
-          <input type="text" id="edit-username" required minlength="3" maxlength="30"
-            class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-2xl text-sm focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" style="background: var(--bg-card); border-color: var(--border-color); color: var(--text-primary);" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5" style="color: var(--text-secondary);">Idade</label>
-            <input type="number" id="edit-age" min="13" max="120" required
-              class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-2xl text-sm focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20" style="background: var(--bg-card); border-color: var(--border-color); color: var(--text-primary);" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5" style="color: var(--text-secondary);">Gênero</label>
-            <select id="edit-gender" required class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-2xl text-sm focus:outline-none focus:border-sky-500 cursor-pointer" style="background: var(--bg-card); border-color: var(--border-color); color: var(--text-primary);">
-              <option value="Masculino">Masculino</option>
-              <option value="Feminino">Feminino</option>
-              <option value="Não-binário">Não-binário</option>
-              <option value="Outro">Outro</option>
-              <option value="Prefiro não informar">Prefiro não informar</option>
-            </select>
-          </div>
-        </div>
-        <div class="flex gap-2 pt-2">
-          <button type="button" onclick="closeEditProfile()"
-            class="flex-1 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors" style="background: var(--bg-slate-100, #f1f5f9); color: var(--text-secondary);">
-            Cancelar
-          </button>
-          <button type="submit" id="edit-profile-submit"
-            class="flex-1 py-2.5 rounded-2xl theme-gradient-bg font-semibold text-sm active:scale-[0.98] transition-all">
-            Salvar
-          </button>
-        </div>
-      </form>
     </div>
   </div>
 
@@ -1161,43 +1107,6 @@
       finally { isLoggingOut = false; }
     }
     window.logout = logout;
-
-    function openEditProfile() {
-      if(!currentUser) return;
-      document.getElementById('edit-username').value = currentUser.username;
-      document.getElementById('edit-age').value = currentUser.age;
-      document.getElementById('edit-gender').value = currentUser.gender;
-      document.getElementById('edit-profile-modal').classList.remove('hidden');
-      lucide.createIcons();
-    }
-    function closeEditProfile() { document.getElementById('edit-profile-modal').classList.add('hidden'); }
-    window.openEditProfile = openEditProfile;
-    window.closeEditProfile = closeEditProfile;
-
-    document.getElementById('edit-profile-form').addEventListener('submit', async e=>{
-      e.preventDefault();
-      if(!currentUser) return;
-      const newU = document.getElementById('edit-username').value.trim();
-      const newA = parseInt(document.getElementById('edit-age').value,10);
-      const newG = document.getElementById('edit-gender').value;
-      const btn = document.getElementById('edit-profile-submit');
-
-      if(newU.length<3||!/^[a-zA-Z0-9_.]+$/.test(newU)){showToast('Nome inválido','error');return;}
-      if(isNaN(newA)||newA<13||newA>120){showToast('Idade inválida','error');return;}
-
-      btn.disabled=true; btn.textContent='Salvando...';
-      try {
-        await setDoc(doc(db,'users',currentUser.uid),{username:newU,age:newA,gender:newG},{merge:true});
-        currentUser.username=newU; currentUser.age=newA; currentUser.gender=newG;
-        document.getElementById('profile-username').textContent=newU;
-        document.getElementById('profile-info').textContent=`${newA} anos • ${newG}`;
-        document.getElementById('user-avatar').textContent=getInitials(newU);
-        await setDoc(doc(db,'presence',currentUser.uid),{username:newU},{merge:true});
-        closeEditProfile();
-        showToast('Perfil atualizado!','success');
-      } catch(err){ showToast('Erro: '+err.message,'error'); }
-      finally { btn.disabled=false; btn.textContent='Salvar'; }
-    });
 
     onAuthStateChanged(auth, async user => {
       if(user){
