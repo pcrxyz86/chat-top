@@ -45,34 +45,37 @@
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-thumb { background: rgba(148,163,184,.5); border-radius: 9999px; }
     
+    /* ===== BALÕES COMPACTOS ===== */
     .bubble-sent {
-      border-radius: 20px 20px 4px 20px;
+      border-radius: 14px 14px 3px 14px;
       background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
       color: #fff;
-      box-shadow: 0 4px 12px -4px rgba(79,70,229,.3);
+      box-shadow: 0 2px 6px -3px rgba(79,70,229,.35);
       cursor: pointer;
       transition: transform .15s, box-shadow .15s;
       word-break: break-word;
       overflow-wrap: anywhere;
+      line-height: 1.35;
     }
     .bubble-sent:hover {
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px -4px rgba(79,70,229,.4);
+      box-shadow: 0 4px 10px -3px rgba(79,70,229,.45);
     }
     .bubble-received {
-      border-radius: 20px 20px 20px 4px;
+      border-radius: 14px 14px 14px 3px;
       background: linear-gradient(145deg, var(--bubble-received-start), var(--bubble-received-end));
       color: var(--bubble-received-text);
       border: 1px solid var(--border-color);
-      box-shadow: 0 2px 8px -4px rgba(0,0,0,.1);
+      box-shadow: 0 1px 4px -2px rgba(0,0,0,.08);
       word-break: break-word;
       overflow-wrap: anywhere;
       cursor: pointer;
       transition: transform .15s, box-shadow .15s;
+      line-height: 1.35;
     }
     .bubble-received:hover {
       transform: translateY(-1px);
-      box-shadow: 0 4px 12px -4px rgba(0,0,0,.15);
+      box-shadow: 0 3px 8px -3px rgba(0,0,0,.12);
     }
     @media (hover: none) {
       .bubble-sent, .bubble-received { -webkit-user-select: none; user-select: none; }
@@ -89,8 +92,8 @@
     .dark .text-slate-500, .dark .text-slate-600 { color: var(--text-secondary) !important; }
     .dark .bg-slate-100, .dark .bg-slate-50 { background-color: var(--bg-slate-100, #1e293b) !important; }
     .dark input { background-color: var(--bg-card) !important; color: var(--text-primary) !important; border-color: var(--border-color) !important; }
-    @keyframes pop { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0); } }
-    .msg-anim { animation: pop .2s ease-out; }
+    @keyframes pop { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: translateY(0); } }
+    .msg-anim { animation: pop .18s ease-out; }
     @keyframes typingBounce { 0%,60%,100%{transform:translateY(0);opacity:.4;} 30%{transform:translateY(-4px);opacity:1;} }
     .typing-dot { animation: typingBounce 1.3s ease-in-out infinite; }
     .typing-dot:nth-child(1){animation-delay:0s;} .typing-dot:nth-child(2){animation-delay:.2s;} .typing-dot:nth-child(3){animation-delay:.4s;}
@@ -122,7 +125,7 @@
       pointer-events: none;
     }
     .loading-spinner {
-      width: 40px; height: 40px;
+      width: 36px; height: 36px;
       border: 3px solid var(--border-color);
       border-top-color: var(--theme-primary);
       border-radius: 50%;
@@ -219,12 +222,12 @@
     /* ===== ANIMAÇÃO DO ÍCONE CHAT TOP (AUTH) ===== */
     @keyframes chatIconFloat {
       0%, 100% { transform: translateY(0) rotate(0deg); }
-      25% { transform: translateY(-6px) rotate(-5deg); }
-      75% { transform: translateY(-3px) rotate(5deg); }
+      25% { transform: translateY(-4px) rotate(-5deg); }
+      75% { transform: translateY(-2px) rotate(5deg); }
     }
     @keyframes chatIconPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.5), 0 0 20px rgba(2, 132, 199, 0.3); }
-      50% { box-shadow: 0 0 0 12px rgba(79, 70, 229, 0), 0 0 35px rgba(2, 132, 199, 0.5); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.5), 0 0 15px rgba(2, 132, 199, 0.3); }
+      50% { box-shadow: 0 0 0 8px rgba(79, 70, 229, 0), 0 0 25px rgba(2, 132, 199, 0.5); }
     }
     @keyframes chatIconShimmer {
       0% { background-position: -200% center; }
@@ -245,7 +248,7 @@
       border-radius: inherit;
     }
 
-    /* ===== ANIMAÇÃO DO CAPTCHA (nos números, sem brilho no quadro) ===== */
+    /* ===== ANIMAÇÃO DO CAPTCHA ===== */
     @keyframes captchaNumberPop {
       0% { transform: scale(0.3) rotate(-15deg); opacity: 0; }
       60% { transform: scale(1.25) rotate(5deg); opacity: 1; }
@@ -253,7 +256,7 @@
     }
     @keyframes captchaNumberFloat {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
+      50% { transform: translateY(-3px); }
     }
     @keyframes captchaNumberColor {
       0%, 100% { color: #38bdf8; text-shadow: 0 0 8px rgba(56, 189, 248, 0.6); }
@@ -296,8 +299,8 @@
     .online-counter-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
+      gap: 4px;
+      padding: 3px 8px;
       border-radius: 9999px;
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(16, 185, 129, 0.3);
@@ -312,25 +315,26 @@
       animation: countPulse 2s ease-in-out infinite, countGlow 2s ease-in-out infinite;
       min-width: 1.2em;
       text-align: center;
+      font-size: 11px;
     }
     .online-counter-badge .counter-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: #10b981;
       animation: countPulse 1.5s ease-in-out infinite;
       flex-shrink: 0;
     }
     .online-counter-badge .counter-label {
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 600;
       color: #10b981;
       letter-spacing: 0.02em;
     }
     @media (max-width: 480px) {
       .online-counter-badge .counter-label { display: none; }
-      .online-counter-badge { padding: 3px 7px; gap: 3px; }
-      .online-counter-badge .counter-num { font-size: 11px; }
+      .online-counter-badge { padding: 2px 6px; gap: 3px; }
+      .online-counter-badge .counter-num { font-size: 10px; }
     }
 
     /* ===== FUNDO FUTURISTA DO CHAT ===== */
@@ -415,25 +419,25 @@
       position: absolute;
       top: 100%;
       left: 0;
-      margin-top: 8px;
-      width: 240px;
-      max-height: 320px;
+      margin-top: 6px;
+      width: 210px;
+      max-height: 280px;
       overflow-y: auto;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 16px;
+      border-radius: 14px;
       box-shadow: 0 10px 40px -10px rgba(0,0,0,0.3);
       z-index: 100;
-      padding: 12px;
+      padding: 10px;
     }
     #palette-options {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 6px;
     }
     @media (max-width: 640px) {
       #palette-popover {
-        width: 200px;
+        width: 180px;
         left: auto;
         right: 0;
       }
@@ -453,6 +457,34 @@
     @media (hover: none) {
       .dm-delete-btn { opacity: 1; }
     }
+
+    /* ===== AJUSTES COMPACTOS ESTILO WHATSAPP ===== */
+    .msg-wrapper { line-height: 0; }
+    .msg-wrapper > div { line-height: 1.35; }
+    #messages-container { padding-top: 12px !important; padding-bottom: 12px !important; }
+    #messages-container > div { margin-bottom: 2px; }
+    .msg-anim { animation: pop .15s ease-out; }
+    header.h-16, aside .h-16 { height: 52px !important; }
+    footer { padding: 8px !important; }
+    #message-input { padding: 9px 12px !important; font-size: 13px !important; }
+    #message-form button { padding: 9px 12px !important; }
+    #emoji-toggle-btn { padding: 9px !important; }
+    aside#sidebar { width: 260px !important; }
+    .chat-icon-animated { width: 48px !important; height: 48px !important; }
+    .chat-icon-animated i { width: 22px !important; height: 22px !important; }
+    #auth-screen .max-w-md { max-width: 360px !important; }
+    #auth-screen .px-6 { padding-left: 18px !important; padding-right: 18px !important; }
+    #auth-screen .pt-7 { padding-top: 20px !important; }
+    #auth-screen .pb-5 { padding-bottom: 16px !important; }
+    #auth-screen .p-6 { padding: 16px !important; }
+    #auth-screen .space-y-4 > * + * { margin-top: 10px !important; }
+    #auth-screen h1 { font-size: 20px !important; }
+    #auth-screen input, #auth-screen select { padding-top: 8px !important; padding-bottom: 8px !important; font-size: 13px !important; }
+    #auth-screen .py-2\.5 { padding-top: 8px !important; padding-bottom: 8px !important; }
+    #auth-screen .py-3 { padding-top: 10px !important; padding-bottom: 10px !important; }
+    #auth-screen .pt-5 { padding-top: 14px !important; }
+    #auth-screen label { font-size: 10px !important; margin-bottom: 4px !important; }
+    #captcha-question { padding-top: 6px !important; padding-bottom: 6px !important; font-size: 12px !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col text-slate-900 transition-colors duration-300">
@@ -1191,7 +1223,6 @@
         document.getElementById('password').value='';
         genCaptcha();
       }
-      // Esconde a tela de carregamento assim que o estado de auth é resolvido
       const loading = document.getElementById('loading-screen');
       if(loading){
         loading.classList.add('hidden-loading');
@@ -1449,7 +1480,7 @@
         const clickAttr = `onclick="openDeleteOptions('${msg.id}', ${own})"`;
         const titleAttr = 'title="Clique para apagar"';
         
-        const bubbleContent = `<div class="${bubbleClass} px-4 py-2.5 text-sm break-words min-w-0 max-w-full" ${clickAttr} ${titleAttr}>${escapeHTML(msg.text)}</div>`;
+        const bubbleContent = `<div class="${bubbleClass} px-3 py-2 text-sm break-words min-w-0 max-w-full" ${clickAttr} ${titleAttr}>${escapeHTML(msg.text)}</div>`;
 
         if(own){
           wrapper.innerHTML=`
